@@ -133,6 +133,8 @@ If Keyboard Maestro was launched from Downloads instead of /Applications, macOS 
 
 BetterTouchTool used to be in this list. It goes through Mackup now, see above.
 
+VNCDictation (FreeFlow dictation into a Screen Sharing window) has to be built and given Accessibility by hand. See [misc/vnc-dictation.md](misc/vnc-dictation.md).
+
 ## Core settings on mac
 
 - iTerm2 - The colors in iTerm is the Night Owl theme with some slight modifications.
