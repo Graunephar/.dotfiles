@@ -1,0 +1,14 @@
+{
+  "BTTUUID" : "81FCB33E-5581-4A00-A545-0FD52A459923",
+  "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
+  "BTTTriggerType" : 0,
+  "BTTShortcutKeyCode" : 90,
+  "BTTShortcutModifierKeys" : 0,
+  "BTTShortcutToSend" : "102",
+  "BTTTriggerOnDown" : 1,
+  "BTTEnabled" : 1,
+  "BTTAutoAdaptToKeyboardLayout" : 0,
+  "BTTAutoAdaptActionToKeyboardLayout" : false,
+  "BTTBelongsToApp" : "Global",
+  "BTTGestureNotes" : "VNC pass-through for the $ overlay key. karabiner.edn sends F20 (key code 90) instead of japanese_eisuu while Screen Sharing is frontmost; F20 has no character and no other sender, so it leaves the machine untouched and does nothing if unclaimed. This trigger sends key code 102 (japanese_eisuu), which iTerm's Hotkey Window profile listens for. The receiver must be BTT and not iTerm's own hotkey: the sending Mac must NOT hold the hotkey the receiving Mac holds, so an iTerm-based receiver would force the two Macs' iTerm prefs to differ - and mackup keeps them identical. Declared in .dotfiles/misc/btt-triggers/, applied by misc/install-btt-triggers.sh."
+}

@@ -118,3 +118,10 @@
 - shell:
     - [launchctl bootout "gui/$(id -u)/dk.graunephar.vnc-passthrough" 2>/dev/null; launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/dk.graunephar.vnc-passthrough.plist 2>/dev/null; launchctl print "gui/$(id -u)/dk.graunephar.vnc-passthrough" >/dev/null, "load vnc-passthrough agent"] # bootstrap errors if already loaded, so verify with print instead of trusting its exit code
 
+# The $ overlay key needs a receiver on the machine being VNC'd INTO: karabiner.edn
+# sends F20 while Screen Sharing is frontmost, and this BTT trigger turns F20 back
+# into the key code iTerm's hotkey window listens for. Declared as JSON rather than
+# synced through mackup, so both Macs get it from one ./install. See the script.
+- shell:
+    - [./misc/install-btt-triggers.sh, "apply BTT triggers"]
+
