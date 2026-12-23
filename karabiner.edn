@@ -62,63 +62,40 @@
                 {:des   "caps_lock to esc when pressed alone, to ctrl shift+option+command as modifier"
                  :rules [[:##caps_lock :!QWEright_shift nil {:alone :escape}]]} ;; TODO: could be something else than esc
 
+                ;; caps_lock + @ toggles caps lock. Was a BTT shortcut; Karabiner 17 resets caps lock set by other apps, so it lives here now.
+                ;; Karabiner only toggles caps lock when the key is held ~100 ms, hence hold_down_ms + vk_none.
+                {:des "caps_lock + @ = toggle caps lock" :rules [[:!QWERbackslash    [{:key :caps_lock :hold_down_ms 100} :vk_none]]
+                                                                [:!QWERnon_us_pound [{:key :caps_lock :hold_down_ms 100} :vk_none]]]}
+
 
                 ;; BASIC NAVIGATION
 
+                ;; ## = any other modifier you hold (shift, option, command, fn) is passed through to the output.
+                ;; So caps+shift+j = shift+left, caps+option+j = option+left, caps+command+j = command+left.
                 {:des "caps_lock+ijkl & + wasd = arrows" :rules [
-
-                                                                 [:!QWERj :left_arrow]
-                                                                 [:!QWERl :right_arrow]
-                                                                 [:!QWERi :up_arrow]
-                                                                 [:!QWERk :down_arrow]
-                                                                 [:!QWERSj :!Sleft_arrow]
-                                                                 [:!QWERSl :!Sright_arrow]
-                                                                 [:!QWERSi :!Sup_arrow]
-                                                                 [:!QWERSk :!Sdown_arrow]
-
-                                                                 [:!QWEROj :!Oleft_arrow]
-                                                                 [:!QWEROl :!Oright_arrow]
-                                                                 [:!QWEROi :!Oup_arrow]
-                                                                 [:!QWEROk :!Odown_arrow]
-                                                                 [:!QWERSOj :!SOleft_arrow]
-                                                                 [:!QWERSOl :!SOright_arrow]
-                                                                 [:!QWERSOi :!SOup_arrow]
-                                                                 [:!QWERSOk :!SOdown_arrow]
-
-                                                                 [:!QWERa :left_arrow]
-                                                                 [:!QWERd :right_arrow]
-                                                                 [:!QWERw :up_arrow]
-                                                                 [:!QWERs :down_arrow]
-                                                                 [:!QWERSa :!Sleft_arrow]
-                                                                 [:!QWERSd :!Sright_arrow]
-                                                                 [:!QWERSw :!Sup_arrow]
-                                                                 [:!QWERSs :!Sdown_arrow]
-
-                                                                 [:!QWEROa :!Oleft_arrow]
-                                                                 [:!QWEROd :!Oright_arrow]
-                                                                 [:!QWEROw :!Oup_arrow]
-                                                                 [:!QWEROs :!Odown_arrow]
-                                                                 [:!QWERSOa :!SOleft_arrow]
-                                                                 [:!QWERSOd :!SOright_arrow]
-                                                                 [:!QWERSOw :!SOup_arrow]
-                                                                 [:!QWERSOs :!SOdown_arrow]
-
+                                                                 [:!QWER##j :left_arrow]
+                                                                 [:!QWER##l :right_arrow]
+                                                                 [:!QWER##i :up_arrow]
+                                                                 [:!QWER##k :down_arrow]
+                                                                 [:!QWER##a :left_arrow]
+                                                                 [:!QWER##d :right_arrow]
+                                                                 [:!QWER##w :up_arrow]
+                                                                 [:!QWER##s :down_arrow]
                                                                  ]}
 
 
                 ;; Which means from now on !QWER means holding down caps_lock, so !QWERi = caps_lock + i
 
-                {:des "caps_lock space = delete" :rules [
-                                                         [:!QWERspacebar :delete_or_backspace]
-                                                         [:!QWEROspacebar :!Odelete_or_backspace] ; Caps lock + option is option + delete.
-                                                         [:!QWERFspacebar :!Fdelete_or_backspace] ; Caps lock + spacebar + FN is delete
-                                                         [:!QWERCspacebar :!Cdelete_or_backspace] ;;In jetbrains line deletion = Command + backspace, this makes capslock + spacebar + command = command + backspace
-                                                         ]}
-
-
+                ;; Must come before "caps_lock space = delete": that rule takes any extra modifier, shift included.
                 {:des "Remap enter key to be closer" :rules [
                                                              [:!QWERSspacebar :return_or_enter]
                                                              ]}
+
+                ;; caps+option+space = option+delete, caps+fn+space = forward delete,
+                ;; caps+command+space = command+delete (line deletion in JetBrains).
+                {:des "caps_lock space = delete" :rules [
+                                                         [:!QWER##spacebar :delete_or_backspace]
+                                                         ]}
 
                 ;{:des "Remap enter key to be closer 2" :rules [[:!QWERtab :return_or_enter]]} // Hi future me looking to change this - for some
                 ; reason this did not work. So it was handled in Keyboard Meastro instead. You can find the key under the "System (Low level) folder
@@ -180,9 +157,6 @@
                                              [:!Eperiod [:kb-maestro "app: Toggl"]]
                                              ]}
 
-                {:des "Remap enter key to be closer" :rules [
-                                                             [:!QWERSspacebar :return_or_enter]
-                                                             ]}
 
 
 
